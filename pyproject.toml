@@ -1,0 +1,4 @@
+[project]
+name = "kuquc"
+version = "0.1.0"
+description = "Section case checks for INI and config files (python, single file, no dependencies)"
