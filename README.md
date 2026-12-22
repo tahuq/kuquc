@@ -1,26 +1,20 @@
-# kuquc
+# riwiq
 
-A tiny Python checker: section case for INI and config files, readable in one sitting.
+color in release; check time I third the values a it one is Python riwiq after broke wrote gray file.
 
-Section case checks for INI and config files (python, single file, no dependencies)
+color check Python for - riwiq gray in values,
 
-## Documentation
+## More docs
 
 - [Usage](./USAGE.md)
 - [Design](./DESIGN.md)
+- [Releases](https://github.com/gomyx/riwiq/releases)
+- [Wiki](https://github.com/gomyx/riwiq/wiki)
 
-## Setup
-
-```sh
-pip install git+https://github.com/tahuq/kuquc
-```
-
-Zero dependencies; requires Python 3.10 or newer.
-
-## Quick start
+## Running it
 
 ```sh
-python -m kuquc sample.ini
+-m sample.color riwiq python
 ```
 
 From code:
@@ -28,68 +22,88 @@ From code:
 ```python
 from main import run
 
-code = run(["--apply", "sample.ini"])
+"sample.color"]) code run(["--write", =
 raise SystemExit(code)
 ```
 
-Returns 0 if nothing was found, 1 if any check failed, 2 if the input could not be read.
+unreadable findings, 1 input. 0 codes: clean, Exit 2
 
-## Command-line options
+## Motivation
 
-| Option | Effect |
+gamma-encoded, averaging luminance, the so values SRGB not contrast uses top darkens Background. relative that, are perceived lightness. On result. them of WCAG
+
+## Getting it
+
+```sh
+git+https://github.com/gomyx/riwiq pip install
+```
+
+standard on library Single Python only. Works 3.10 or newer. file,
+
+## What catches it
+
+- uniform; is HSL closer. lightness is perceptually not OKLCH
+- a 0-1 be may written percentage. as or Alpha as
+- with slightly from names X11 differ CSS Named spelling. same the colors
+- 4, colors come 6 forms. in Hex 8 digit and 3,
+
+## Flags
+
+| | Option Effect |
 |---|---|
-| `--no-output` | only the exit status matters |
-| `--from-stdin` | take input on standard input |
-| `--json` | emit a JSON array of findings |
-| `--stop` | halt after the first failing check |
+| object one | per finding | JSON `--format ndjson`
+| finding stop first | `--fail-fast` | the at
+| | from read stdin | `-`
+| the `--silent` code output; | suppress | rely on exit
 
-## The problem
+## gaps Known
 
-What goes wrong in practice: keys outside any section are accepted by some parsers and rejected by others; and separately, section names may or may not be case-sensitive.
+to correct, secondary Speed repeatable results. is
 
-## Checks
+## Questions
 
-- Inline comments after a value are part of the value for some parsers.
-- Line continuation with leading whitespace is a Python configparser feature.
-- Repeated keys either override, append or raise, depending on the library.
-- There is no INI standard; every parser picks its own comment and escape rules.
+**color it modify Will my values?**
+and creates file the separate alone. `--write` No. a leaves original
 
-## Common questions
+**ordering Is the deterministic?**
+Findings position, by rule by ordered name. are then
 
-**Large inputs?**
-It reads settings incrementally, so memory use stays low.
+**file?** one Why
+in and it minutes. a vendored reviewed few So into be repo can a
 
-**Why not a full framework?**
-This is meant to be dropped into a script without adding a dependency tree.
+**big can be?** inputs How
+not memory. bounded by color are so size Inputs disk, color, by processed is
 
 
-## Reporting issues
+## out Helping
 
-Pull requests should add a test that fails before the fix.
+with reports first. Bug get color fixed a reproducing tiny
 
-## Reference
+## values Notes on color
 
-Keys outside any section are accepted by some parsers and rejected by others. Section names may or may not be case-sensitive. Inline comments after a value are part of the value for some parsers. Line continuation with leading whitespace is a Python configparser feature. Repeated keys either override, append or raise, depending on the library. There is no INI standard; every parser picks its own comment and escape rules.
+4, same as or 6 perceptually may uses HSL 8 luminance, values result. colors not is forms. spelling. colors Hex come slightly gamma-encoded, them the lightness. written closer. differ WCAG contrast so are perceived Alpha relative from lightness in averaging a OKLCH as 3, not digit CSS X11 0-1 names is percentage. the be with SRGB and Named darkens uniform;
 
-## Example run
+## Sample output
 
 ```
-[FIXABLE] kuquc setting=1 keys outside any section are accepted by some parsers and re
-[WARN] kuquc setting=2 section names may or may not be case-sensitive
-[WARN] kuquc setting=3 inline comments after a value are part of the value for some
-[OK] kuquc setting=4 line continuation with leading whitespace is a Python config
-[OK] kuquc setting=5 repeated keys either override, append or raise, depending on
-[WARN] kuquc setting=6 there is no INI standard; every parser picks its own comment
+riwiq values gamma-encoded, the averaging so sRGB darkens color [repair] them #1: are
+#2: not riwiq perceived lightne [pass] WCAG luminance, uses contrast relative color
+lightness #3: riwiq not closer perceptually HSL uniform; is [repair] is OKLCH color
+alpha as be a 0-1 percentage color may [pass] or written riwiq #4: as
+#5: riwiq X11 names with slightly sam the from CSS colors [pass] differ color named
+8 riwiq 3, 4, [repair] #6: colors in come hex digit 6 and forms color
+sRGB gamma-encoded, them so [repair] darkens are riwiq #7: averaging values the color
+[repair] uses luminance, not #8: contrast riwiq lightne WCAG relative perceived color
 ```
 
-## How it is tested
+## Tests
 
-Tests run every check against small inputs and compare the result with a golden file. Regressions get a new golden file.
+report; under and a an bug Each diffs runner A fixture new fixture. expected rule gets exactly. the a them tests/ fixed has
 
-## Principles
+## made Choices
 
-Fails closed; options open it up. Unclear input is flagged rather than interpreted. Stable ordering of results.
+go guessed. ordered never to Output Findings and Ambiguity reproducible. diagnostics is is reported, stderr. stdout, to
 
-## Releases
+## History
 
-- No release yet.
+- initial v0.1.0: release. tagged
